@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>The Philosophy of Magic · 3D 书籍模型</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="./style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/",
+    "cannon-es": "./vendor/cannon-es.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<canvas id="stage"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="masthead">
+  <p class="eyebrow">A STUDY IN LEATHER, GILT &amp; GRAVITY</p>
+  <h1 class="title">The Philosophy <em>of</em> Magic</h1>
+  <p class="subtitle">Volume III &middot; Methodology and Truth &nbsp;·&nbsp; 实体书籍 · 刚体碰撞</p>
+  <div class="badge-row">
+    <span class="badge">OPEN BOOK</span>
+    <span class="badge">RIGID BODY</span>
+    <span class="badge">CANNON-ES</span>
+  </div>
+</header>
+
+<aside class="spec" aria-label="模型参数">
+  <div class="spec-head">
+    <span>PHYSICAL MODEL</span>
+    <span class="spec-pill">LIVE</span>
+  </div>
+  <dl>
+    <div class="row"><dt>开本</dt><dd data-spec="size">442 × 332 × 72 mm</dd></div>
+    <div class="row"><dt>质量</dt><dd data-spec="mass">2.90 kg</dd></div>
+    <div class="row"><dt>碰撞体</dt><dd data-spec="bodies">复合 · 4 件</dd></div>
+    <div class="row"><dt>摩擦 / 恢复</dt><dd>0.18 / 0.03</dd></div>
+    <div class="row"><dt>状态</dt><dd data-spec="state">张开 · 静置</dd></div>
+    <div class="row"><dt>页码</dt><dd data-spec="page">1–2 / 48</dd></div>
+    <div class="row"><dt>渲染</dt><dd data-spec="fps">— FPS</dd></div>
+  </dl>
+  <p class="spec-note">小牛皮封面 · 手工烫金 · 书口鎏金 · 拱形扇页</p>
+</aside>
+
+<div class="dock" role="toolbar" aria-label="操作">
+  <button id="btn-flip" class="btn" type="button">
+    <span class="k">F</span><span class="t">翻开 / 合上</span>
+  </button>
+  <button id="btn-collider" class="btn" type="button">
+    <span class="k">C</span><span class="t">碰撞体</span>
+  </button>
+  <button id="btn-reset" class="btn" type="button">
+    <span class="k">R</span><span class="t">重新摆放</span>
+  </button>
+  <button id="btn-prev" class="btn btn-icon" type="button" aria-label="上一页" title="上一页">
+    <span class="k">‹</span>
+  </button>
+  <button id="btn-next" class="btn btn-icon" type="button" aria-label="下一页" title="下一页">
+    <span class="k">›</span>
+  </button>
+  <button id="btn-riffle" class="btn" type="button">
+    <span class="k">P</span><span class="t">快速翻页</span>
+  </button>
+  <button id="btn-throw" class="btn" type="button">
+    <span class="k">Q</span><span class="t">扔出去</span>
+  </button>
+  <button id="btn-orbit" class="btn" type="button">
+    <span class="k">␣</span><span class="t">自动环视</span>
+  </button>
+</div>
+
+<p class="hint">
+  <span class="hint-item"><b>点右页</b> 翻下一页 · <b>点左页</b> 翻回</span>
+  <span class="dot">·</span>
+  <span class="hint-item"><b>← →</b> 逐页翻</span>
+  <span class="dot">·</span>
+  <span class="hint-item"><b>P</b> 快速翻页 / <b>Shift+P</b> 往回翻</span>
+  <span class="dot">·</span>
+  <span class="hint-item"><b>拖动</b> 移动 · 松手抛出</span>
+  <span class="dot">·</span>
+  <span class="hint-item"><b>单击空白</b> 定格</span>
+  <span class="dot">·</span>
+  <span class="hint-item"><b>空白处拖拽</b> 环视</span>
+  <span class="dot">·</span>
+  <span class="hint-item"><b>滚轮</b> 缩放</span>
+  <span class="dot">·</span>
+  <span class="hint-item"><b>Q</b> 扔出去</span>
+</p>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-rule"></div>
+    <p class="loader-title">装 帧 中</p>
+    <p class="loader-sub">binding leather &amp; page block</p>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
