@@ -32,19 +32,29 @@ ES module + importmap 必须经 HTTP 打开，直接双击 index.html 不行。
 
 ## 公网访问
 
-整个站是纯静态、无构建，用 Cloudflare 快速隧道即可分享：
+**固定地址（不依赖本机，推荐）**：
+
+### https://updown0826.github.io/book-3d/
+
+仓库：https://github.com/Updown0826/book-3d （纯静态，GitHub Pages 托管，2026-12 首次发布）
+
+改完代码重新发布（token 在 `%USERPROFILE%\.gh_token.txt`）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\deploy-gh.ps1
+```
+
+脚本做的事：`index.html` / `style.css` / `src/*.js` / `vendor/**` / `README.md`
+→ Git Blobs → 一棵完整 Tree → 一个 commit → 推进 `refs/heads/main`，Pages 自动重建（约 1 分钟）。
+
+**临时直链（依赖本机）**：整个站是纯静态、无构建，本机起服务后用 Cloudflare 快速隧道分享：
 
 ```bat
 tools\cloudflared.exe tunnel --url http://127.0.0.1:5199 --no-autoupdate
 ```
 
-控制台会打印一条 `https://<随机名>.trycloudflare.com`，直接发给别人打开即可。
-注意三点：
-
-- 这是**临时隧道**：本机关掉 `serve.mjs` 或 `cloudflared` 进程，链接就失效；重启会换一个新域名。
-- 首次创建后本地 DNS 可能还在缓存 NXDOMAIN，等 30 秒左右再刷新。
-- 需要长期固定地址，就换成命名隧道（Cloudflare 账号 + 自有域名），
-  或把这个文件夹原样丢到任意静态托管（Netlify / Vercel / GitHub Pages / OSS）。
+控制台打印 `https://<随机名>.trycloudflare.com`。注意：本机关掉 `serve.mjs` 或 `cloudflared` 链接就失效，
+重启换新域名；同一 IP 频繁创建会返回 `429 Tunnelstore request failed`；首次创建本地 DNS 可能缓存 NXDOMAIN，等 30 秒。
 
 ## 操作
 
